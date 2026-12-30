@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Student Entrepreneurs Showcase</title>
+    <link rel="stylesheet" href="Student-Enterpreneurs-Showcase/CSS/common.css">
+    <link rel="stylesheet" href="Student-Enterpreneurs-Showcase/CSS/product-details.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Student Entrepreneurs Showcase</h2>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="student-profile.html">Student Profiles</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="details-container">
+        <a href="products.html" class="back-link">&larr; Back to Products</a>
+
+        <section class="product-details" id="product-details">
+            <div class="details-image">
+                <img id="product-image" src="Student-Enterpreneurs-Showcase/images/product1.jpg" alt="Product">
+            </div>
+
+            <div class="details-info">
+                <h1 id="product-name">Product Name</h1>
+                <p class="details-price" id="product-price">Price: $0</p>
+
+                <h2>Description</h2>
+                <p id="product-description"></p>
+
+                <h2>Details</h2>
+                <ul class="details-list">
+                    <li><strong>Category:</strong> <span id="product-category"></span></li>
+                    <li><strong>Material:</strong> <span id="product-material"></span></li>
+                    <li><strong>Made by:</strong> <a href="student-profile.html" id="product-student">Student Creator</a></li>
+                </ul>
+
+                <div class="details-actions">
+                    <button class="btn add-to-cart" id="detail-add-to-cart" data-id="1">Add to Cart</button>
+                    <button class="btn add-to-wishlist" id="detail-add-to-wishlist" data-id="1">Add to Wishlist</button>
+                </div>
+            </div>
+        </section>
+
+        <p id="not-found" class="card" hidden>Sorry, this product could not be found.
+            <a href="products.html">Browse all products</a></p>
+    </main>
+
+    <hr>
+    <p class="footer">Student Entrepreneurs Showcase</p>
+
+    <script>
+        var PRODUCTS = {
+            1: { name: "Handmade Jewelry", price: 12, image: "product1.jpg", category: "Accessories", material: "Beads, wire and sterling-plated findings",
+                 description: "Delicate handmade jewelry pieces, designed and assembled one at a time. Each piece is unique, lightweight and made to be worn every day." },
+            2: { name: "Crochet Bag", price: 18, image: "product2.jpg", category: "Bags", material: "Cotton yarn",
+                 description: "A sturdy, roomy crochet bag with a comfortable handle. Perfect for the beach, the market or carrying your books around campus." },
+            3: { name: "Handmade Candle", price: 10, image: "product3.jpg", category: "Home", material: "Soy wax and cotton wick",
+                 description: "A hand-poured soy candle with a soft, clean scent and a long, even burn. A cozy touch for your desk or bedside." },
+            4: { name: "Ceramic Mug", price: 15, image: "product4.jpg", category: "Kitchen", material: "Glazed ceramic",
+                 description: "A hand-shaped ceramic mug with a smooth glaze and a comfortable grip. Great for coffee, tea or late-night study sessions." },
+            5: { name: "Handmade Soap", price: 8, image: "product5.jpg", category: "Self-care", material: "Natural oils and plant extracts",
+                 description: "Gentle handmade soap made with natural oils. Moisturizing, lightly scented and kind to your skin." },
+            6: { name: "Gift Box", price: 20, image: "product6.jpg", category: "Gifts", material: "Mixed handmade items, recycled paper box",
+                 description: "A curated gift box filled with handmade goodies, wrapped and ready to give for birthdays, graduations and special days." },
+            7: { name: "Handmade Notebook", price: 11, image: "product7.jpg", category: "Stationery", material: "Recycled paper, hand-stitched binding",
+                 description: "A hand-stitched notebook with thick recycled pages. Ideal for notes, sketches, journaling or planning your next big idea." },
+            8: { name: "Crochet Flowers", price: 14, image: "product8.jpg", category: "Decor", material: "Cotton yarn, wire stems",
+                 description: "A bouquet of crochet flowers that never wilt. A bright, long-lasting decoration or a thoughtful gift." },
+            9: { name: "Resin Keychain", price: 7, image: "product9.jpg", category: "Accessories", material: "Epoxy resin, metal ring",
+                 description: "A glossy resin keychain with a handmade design inside. Small, colorful and tough enough for daily use." }
+        };
+
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var id = params.get("id") || "1";
+            var p = PRODUCTS[id];
+
+            if (!p) {
+                document.getElementById("product-details").hidden = true;
+                document.getElementById("not-found").hidden = false;
+                return;
+            }
+
+            document.title = p.name + " - Student Entrepreneurs Showcase";
+            var img = document.getElementById("product-image");
+            img.src = "Student-Enterpreneurs-Showcase/images/" + p.image;
+            img.alt = p.name;
+            document.getElementById("product-name").textContent = p.name;
+            document.getElementById("product-price").textContent = "Price: $" + p.price;
+            document.getElementById("product-description").textContent = p.description;
+            document.getElementById("product-category").textContent = p.category;
+            document.getElementById("product-material").textContent = p.material;
+                       document.getElementById("detail-add-to-cart").setAttribute("data-id", id);
+            document.getElementById("detail-add-to-wishlist").setAttribute("data-id", id);
+
+            var product = {
+                id: id,
+                name: p.name,
+                price: "Price: $" + p.price,
+                image: "Student-Enterpreneurs-Showcase/images/" + p.image
+            };
+
+            document.getElementById("detail-add-to-cart").onclick = function () {
+                var cart = JSON.parse(localStorage.getItem("cart")) || [];
+                var item = cart.find(function (i) { return i.id === id; });
+
+                if (item) {
+                    item.qty = (item.qty || 1) + 1;
+                } else {
+                    product.qty = 1;
+                    cart.push(product);
+                }
+
+                localStorage.setItem("cart", JSON.stringify(cart));
+                this.textContent = "Added!";
+            };
+
+            document.getElementById("detail-add-to-wishlist").onclick = function () {
+                var wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+                if (!wishlist.some(function (i) { return String(i.id) === String(id); })) {
+                    wishlist.push(product);
+                    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+                    this.textContent = "Added!";
+                } else {
+                    this.textContent = "Already Added!";
+                }
+            };
+        })();
+    </script>
+    <script src="Student-Enterpreneurs-Showcase/JS/cart.js"></script>
+    <script src="Student-Enterpreneurs-Showcase/JS/wishlist.js"></script>
+</body>
+</html>

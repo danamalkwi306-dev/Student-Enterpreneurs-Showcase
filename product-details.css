@@ -1,0 +1,95 @@
+/* product-details.css - place in Student-Enterpreneurs-Showcase/CSS/ */
+
+.details-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+.product-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+    background-color: var(--white);
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.details-image {
+    flex: 1 1 320px;
+}
+
+.details-image img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.details-info {
+    flex: 1 1 320px;
+}
+
+.details-info h1 {
+    margin-bottom: 8px;
+}
+
+.details-info h2 {
+    font-size: 18px;
+    margin: 20px 0 6px;
+}
+
+.details-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.details-list {
+    list-style: none;
+}
+
+.details-list li {
+    margin-bottom: 6px;
+}
+
+.details-list a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.details-actions .btn {
+    padding: 10px 20px;
+}
+
+#not-found {
+    text-align: center;
+    padding: 30px;
+}
+
+@media screen and (max-width: 768px) {
+    .product-details {
+        padding: 18px;
+    }
+}

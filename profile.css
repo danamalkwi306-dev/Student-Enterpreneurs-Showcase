@@ -1,0 +1,83 @@
+.profile-container {
+    width: 90%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.profile-section {
+    margin: 25px auto;
+    padding: 25px;
+}
+
+.creator-image {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12%;
+    margin-bottom: 20px;
+}
+
+.profile-section h2 {
+    margin-top: 20px;
+}
+
+.profile-section p {
+    margin: 10px 0;
+}
+
+.more-info {
+    display: none;
+}
+
+.student-products {
+    margin-top: 35px;
+}
+
+.student-products table {
+    width: 100%;
+    margin: 20px auto;
+    border-spacing: 15px;
+}
+
+.student-products td {
+    width: 33.33%;
+    vertical-align: top;
+    text-align: center;
+}
+
+.student-products td img {
+    width: 100%;
+    max-width: 200px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.student-products td h3 {
+    margin: 12px 0;
+}
+
+.student-products td .btn {
+    margin-top: 8px;
+}
+
+@media screen and (max-width: 768px) {
+    .profile-container {
+        width: 95%;
+    }
+
+    .profile-section {
+        padding: 15px;
+    }
+
+    .student-products table,
+    .student-products tr,
+    .student-products td {
+        display: block;
+        width: 100%;
+    }
+
+    .student-products td {
+        margin-bottom: 15px;
+    }
+}

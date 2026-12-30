@@ -1,0 +1,160 @@
+/* Products Page CSS */
+
+/* Products Container */
+.Products-container {
+    padding: 40px 50px;
+    text-align: center;
+}
+
+/* Page Heading */
+.Products-container h1 {
+    color: var(--primary);
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+/* Page Description */
+.page-description {
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: var(--text);
+}
+
+/* Search Box */
+.search-box {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+/* Search Input */
+.search-box input {
+    padding: 12px 15px;
+    width: 350px;
+    border: 1px solid var(--secondary);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* Search Input Focus */
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Search Button */
+.search-box button {
+    padding: 12px 18px;
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.nav-links{
+    display: flex;
+    gap: 15px;
+   list-style: none;
+}
+.navbar a{
+    color: var(--white);
+    text-decoration: none;
+   
+}
+/* Button Hover */
+.search-box button:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
+}
+/* Products Section */
+.products-section {
+    padding: 20px 50px;
+}
+
+.products-section h2 {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+/* Product Card */
+.product-card {
+    background-color: var(--white);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+/* Product Buttons */
+.product-card .btn {
+    margin: 5px 2px;
+    font-size: 13px;
+    padding: 9px 12px;
+}
+/* Product Image */
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+/* Product Name */
+.product-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+/* Product Price */
+.product-card p {
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+
+    .Products-container {
+        padding: 25px 15px;
+    }
+
+    .Products-container h1 {
+        font-size: 28px;
+    }
+
+    .products-section {
+        padding: 20px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
